@@ -1,0 +1,17 @@
+{
+  "name": "sic-escrow-langchain",
+  "version": "0.1.0",
+  "description": "LangChain tools for the SIC USDC task escrow on Base",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "test": "node --test test/tools.test.mjs test/demo.test.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^1.5.7",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
