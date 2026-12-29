@@ -6,12 +6,14 @@
   "main": "src/index.mjs",
   "scripts": {
     "test": "node --test test/tools.test.mjs test/demo.test.mjs",
-    "demo": "node examples/demo.mjs"
+    "demo": "node examples/demo.mjs",
+    "demo:anvil": "node examples/demo-anvil.mjs"
   },
   "license": "MIT",
   "dependencies": {
     "@langchain/core": "^1.5.7",
     "@modelcontextprotocol/sdk": "^1.32.3",
+    "viem": "^2.58.16",
     "zod": "^4.6.7"
   }
 }

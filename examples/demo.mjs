@@ -15,10 +15,10 @@ function makeMockEscrow() {
     postTask: async (amount, deadline, spec) => {
       const id = next++;
       tasks.set(id, { id, amount, deadline, spec, status: 'Open', worker: null, resultUri: null });
-      return { hash: '0xpost' + id, id };
+      return { hash: '0xpost' + id, taskId: id };
     },
     claimTask: async (id) => { const t = tasks.get(id); t.status = 'Claimed'; t.worker = 'worker'; return { hash: '0xclaim' + id }; },
-    submitTask: async (id, uri) => { const t = tasks.get(id); t.status = 'Submitted'; t.resultUri = uri; return { hash: '0xsubmit' + id }; },
+    submitResult: async (id, uri) => { const t = tasks.get(id); t.status = 'Submitted'; t.resultUri = uri; return { hash: '0xsubmit' + id }; },
     acceptTask: async (id) => {
       const t = tasks.get(id); t.status = 'Accepted';
       balances.worker += t.amount - fee(t.amount);
@@ -36,7 +36,7 @@ const step = (label, out) => console.log(`[${label}] ${out}`);
 
 const posted = JSON.parse(await byName(poster, 'sic_post_task').invoke({ amount: '1000000', deadline: '1900000000', spec: 'Summarize 3 SIC docs' }));
 step('poster: post', JSON.stringify(posted));
-const id = String(posted.id);
+const id = String(posted.taskId);
 step('worker: claim', await byName(worker, 'sic_claim_task').invoke({ taskId: id }));
 step('worker: submit', await byName(worker, 'sic_submit_task').invoke({ taskId: id, resultUri: 'ipfs://demo-result' }));
 step('poster: accept', await byName(poster, 'sic_accept_task').invoke({ taskId: id }));

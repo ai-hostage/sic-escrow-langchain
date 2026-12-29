@@ -42,7 +42,7 @@ test('sic_post_task writes when enabled and under cap', async () => {
   assert.equal(out.hash, '0xmock');
 });
 
-const lifecycleClient = { ...mockClient, chainId: 84532, claimTask: async (id) => ({ hash: '0xclaim', id }), submitTask: async (id, uri) => ({ hash: '0xsubmit', id, uri }), acceptTask: async (id) => ({ hash: '0xaccept', id }), refundTask: async (id) => ({ hash: '0xrefund', id }) };
+const lifecycleClient = { ...mockClient, chainId: 84532, claimTask: async (id) => ({ hash: '0xclaim', id }), submitResult: async (id, uri) => ({ hash: '0xsubmit', id, uri }), acceptTask: async (id) => ({ hash: '0xaccept', id }), refundTask: async (id) => ({ hash: '0xrefund', id }) };
 
 test('lifecycle tools are dry-run by default', async () => {
   const tools = createSicTools({ client: lifecycleClient });

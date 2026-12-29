@@ -26,7 +26,7 @@ export function createLifecycleTools({ client, allowWrites = false }) {
   const submit = new DynamicStructuredTool({
     name: 'sic_submit_task', description: 'Submit result for a claimed SIC task. Dry-run unless writes are enabled.',
     schema: z.object({ taskId: uint, resultUri: z.string().min(1) }),
-    func: async ({ taskId, resultUri }) => write('submit', { taskId, resultUri }, () => client.submitTask(BigInt(taskId), resultUri)),
+    func: async ({ taskId, resultUri }) => write('submit', { taskId, resultUri }, () => client.submitResult(BigInt(taskId), resultUri)),
   });
   const accept = new DynamicStructuredTool({
     name: 'sic_accept_task', description: 'Accept a submitted SIC task and release payment. Dry-run unless writes are enabled.',
